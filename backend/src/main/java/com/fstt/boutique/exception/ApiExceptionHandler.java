@@ -38,4 +38,10 @@ public class ApiExceptionHandler {
     public ErreurResponse identifiantsInvalides(AuthenticationException e) {
         return new ErreurResponse("Email ou mot de passe incorrect", Map.of());
     }
+
+    @ExceptionHandler(org.springframework.web.server.ResponseStatusException.class)
+    public org.springframework.http.ResponseEntity<ErreurResponse> statut(org.springframework.web.server.ResponseStatusException e) {
+        return org.springframework.http.ResponseEntity.status(e.getStatusCode())
+                .body(new ErreurResponse(e.getReason(), Map.of()));
+    }
 }

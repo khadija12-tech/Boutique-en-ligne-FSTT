@@ -1,0 +1,8 @@
+.admin { display: grid; gap: 1.5rem; max-width: 60rem; margin: 0 auto; }
+.admin form { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.8rem; align-items: start; }
+.admin select { font: inherit; padding: 0.6rem; border-radius: 6px; }
+.admin .table { overflow-x: auto; }
+.admin table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.admin th, .admin td { padding: 0.5rem; border-bottom: 1px solid var(--bordure); text-align: left; }
+.admin td button { margin-right: 0.4rem; padding: 0.3rem 0.7rem; }
+.admin img { width: 40px; height: 40px; object-fit: cover; }
