@@ -59,6 +59,12 @@ class AdminCrudTest {
     }
 
     @Test
+    void refuseUnNomTropLong() throws Exception {
+        mvc.perform(en("ADMIN", post("/api/admin/categories")).content("{\"nom\":\"%s\"}".formatted("a".repeat(256))))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.erreurs.nom").exists());
+    }
+
+    @Test
     void refuseLesDonneesInvalides() throws Exception {
         mvc.perform(en("ADMIN", post("/api/admin/produits")).content(produit(-1, 1L)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.erreurs.prix").exists());
