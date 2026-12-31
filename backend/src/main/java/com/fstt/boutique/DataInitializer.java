@@ -3,10 +3,13 @@ package com.fstt.boutique;
 import com.fstt.boutique.model.*;
 import com.fstt.boutique.repository.*;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+@Slf4j
 @Component @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
     private final UtilisateurRepository userRepo;
@@ -14,10 +17,17 @@ public class DataInitializer implements CommandLineRunner {
     private final ProduitRepository prodRepo;
     private final PasswordEncoder encoder;
 
+    @Value("${app.admin.password:}")
+    private String motDePasseAdmin;
+
     @Override
     public void run(String... args) {
         if (userRepo.findByEmail("admin@fstt.ac.ma").isEmpty()) {
-            userRepo.save(new Utilisateur(null, "Admin", "FSTT", "admin@fstt.ac.ma", encoder.encode("admin123"), "ADMIN"));
+            if (motDePasseAdmin.isBlank()) {
+                log.warn("ADMIN_PASSWORD non défini : le compte administrateur n'est pas créé");
+            } else {
+                userRepo.save(new Utilisateur(null, "Admin", "FSTT", "admin@fstt.ac.ma", encoder.encode(motDePasseAdmin), "ADMIN"));
+            }
         }
         if (catRepo.count() == 0) {
             var c1 = catRepo.save(new Categorie(null, "Articles FSTT", "Sweats, mugs et badges aux couleurs de la FSTT"));
