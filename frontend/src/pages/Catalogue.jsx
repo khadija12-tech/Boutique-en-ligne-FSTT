@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api/client'
+import { useAuth } from '../auth/AuthContext'
 import './Catalogue.css'
 
 export default function Catalogue() {
@@ -8,6 +9,17 @@ export default function Catalogue() {
   const [categorieId, setCategorieId] = useState('')
   const [recherche, setRecherche] = useState('')
   const [erreur, setErreur] = useState(null)
+  const [message, setMessage] = useState(null)
+  const { utilisateur } = useAuth()
+
+  async function ajouter(p) {
+    try {
+      await api('/panier', { method: 'POST', body: { produitId: p.id, quantite: 1 } })
+      setMessage(`${p.nom} ajouté au panier`)
+    } catch (e) {
+      setMessage(`${p.nom} : ${e.message}`)
+    }
+  }
 
   useEffect(() => {
     api('/categories').then(setCategories).catch((e) => setErreur(e.message))
@@ -43,6 +55,7 @@ export default function Catalogue() {
         </select>
       </div>
       {erreur && <p className="alerte" role="alert">{erreur}</p>}
+      {message && <p className="info" role="status">{message}</p>}
       {produits === null && !erreur && <p className="info">Chargement…</p>}
       {produits?.length === 0 && <p className="info">Aucun produit trouvé.</p>}
       <ul className="grille">
@@ -54,6 +67,9 @@ export default function Catalogue() {
             <p className={p.quantiteStock > 0 ? 'dispo' : 'rupture'}>
               {p.quantiteStock > 0 ? `En stock (${p.quantiteStock})` : 'Rupture de stock'}
             </p>
+            {utilisateur && (
+              <button type="button" disabled={p.quantiteStock <= 0} onClick={() => ajouter(p)}>Ajouter au panier</button>
+            )}
           </li>
         ))}
       </ul>

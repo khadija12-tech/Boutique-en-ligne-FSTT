@@ -10,6 +10,7 @@ export default function Entete() {
         {chargement ? null : utilisateur ? (
           <>
             <span>{utilisateur.prenom} {utilisateur.nom}</span>
+            <NavLink to="/panier">Panier</NavLink>
             {utilisateur.role === 'ADMIN' && <NavLink to="/admin" className="badge">Admin</NavLink>}
             <button type="button" className="lien" onClick={deconnexion}>Se déconnecter</button>
           </>

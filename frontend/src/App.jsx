@@ -5,6 +5,7 @@ import Admin from './pages/Admin'
 import Catalogue from './pages/Catalogue'
 import Connexion from './pages/Connexion'
 import Inscription from './pages/Inscription'
+import Panier from './pages/Panier'
 import ValiderCommande from './pages/ValiderCommande'
 import './App.css'
 
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/connexion" element={<Connexion />} />
           <Route path="/inscription" element={<Inscription />} />
           <Route element={<RouteProtegee />}>
+            <Route path="/panier" element={<Panier />} />
             <Route path="/commande/valider" element={<ValiderCommande />} />
           </Route>
           <Route element={<RouteProtegee role="ADMIN" />}>
