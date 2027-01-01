@@ -6,3 +6,6 @@
 .admin th, .admin td { padding: 0.5rem; border-bottom: 1px solid var(--bordure); text-align: left; }
 .admin td button { margin-right: 0.4rem; padding: 0.3rem 0.7rem; }
 .admin img { width: 40px; height: 40px; object-fit: cover; }
+.alertes-stock { padding: 1rem; border: 1px solid #d97706; border-left-width: 6px; border-radius: 6px; background: var(--surface); }
+.alertes-stock h2 { margin: 0 0 0.5rem; }
+.alertes-stock ul { margin: 0; padding-left: 1.2rem; }
