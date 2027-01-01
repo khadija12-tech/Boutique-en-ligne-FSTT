@@ -1,0 +1,7 @@
+.validation { display: grid; gap: 1.2rem; max-width: 40rem; margin: 0 auto; }
+.validation table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.validation th, .validation td { padding: 0.6rem; border-bottom: 1px solid var(--bordure); text-align: left; }
+.validation th:nth-child(n + 2), .validation td:nth-child(n + 2), .validation tfoot td { text-align: right; }
+.validation tfoot { font-weight: 700; }
+.validation select { font: inherit; padding: 0.6rem 0.75rem; border: 1px solid #7c889c; border-radius: 6px; color: inherit; background: var(--surface); }
+.validation select[aria-invalid='true'] { border-color: var(--erreur); }
