@@ -6,18 +6,20 @@ import './Admin.css'
 const CATEGORIE_VIDE = { nom: '', description: '' }
 const PRODUIT_VIDE = { nom: '', description: '', prix: '', quantiteStock: '', imageUrl: '', categorieId: '' }
 
-const charger = () => Promise.all([api('/admin/categories'), api('/admin/produits')])
+const charger = () => Promise.all([api('/admin/categories'), api('/admin/produits'), api('/admin/alertes')])
 
 export default function Admin() {
   const [categories, setCategories] = useState([])
   const [produits, setProduits] = useState([])
+  const [alertes, setAlertes] = useState([])
   const [categorie, setCategorie] = useState(CATEGORIE_VIDE)
   const [produit, setProduit] = useState(PRODUIT_VIDE)
   const [erreur, setErreur] = useState(null)
 
-  const afficher = ([c, p]) => {
+  const afficher = ([c, p, a]) => {
     setCategories(c)
     setProduits(p)
+    setAlertes(a)
   }
 
   useEffect(() => {
@@ -65,6 +67,21 @@ export default function Admin() {
     <div className="admin">
       <h1>Administration</h1>
       {erreur && <p className="alerte" role="alert">{erreur}</p>}
+
+      {alertes.length > 0 && (
+        <section className="alertes-stock" aria-labelledby="titre-alertes">
+          <h2 id="titre-alertes">Alertes de stock ({alertes.length})</h2>
+          <ul>
+            {alertes.map((p) => (
+              <li key={p.id}>
+                <strong>{p.nom}</strong> : {p.quantiteStock === 0
+                  ? 'rupture de stock'
+                  : `stock faible, ${p.quantiteStock} restant(s) (seuil : ${p.seuilAlerte})`}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <h2>Catégories</h2>
       <form onSubmit={envoyerCategorie}>
